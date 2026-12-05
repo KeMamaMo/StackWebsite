@@ -1,0 +1,507 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Weft local sandbox",
+    "version": "1.0.0",
+    "description": "Local evaluation contract for synthetic ZAR payment requests. No credentials or external network are required. Data lasts for the lifetime of the local server."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787",
+      "description": "Local sandbox"
+    }
+  ],
+  "paths": {
+    "/v1/payment-requests": {
+      "post": {
+        "operationId": "createPaymentRequest",
+        "summary": "Create a sample payment request",
+        "tags": [
+          "Payment requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePaymentRequest"
+              },
+              "example": {
+                "merchant_id": "biz_demo_001",
+                "reference": "INV-1048",
+                "amount": 845000,
+                "currency": "ZAR"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create a sample payment request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequest"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Path for the newly created payment request."
+              }
+            }
+          },
+          "403": {
+            "description": "Only the local server host and origin are accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "JSON body exceeds 8192 bytes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type must be application/json",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/payment-requests/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "The id returned by createPaymentRequest."
+        }
+      ],
+      "get": {
+        "operationId": "getPaymentRequest",
+        "summary": "Read a payment request",
+        "tags": [
+          "Payment requests"
+        ],
+        "responses": {
+          "200": {
+            "description": "Read a payment request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequest"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the local server host and origin are accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown payment request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/events": {
+      "get": {
+        "operationId": "listPaymentEvents",
+        "summary": "List events for one payment request in chronological order",
+        "tags": [
+          "Events"
+        ],
+        "parameters": [
+          {
+            "name": "payment_request_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List events for one payment request in chronological order",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventList"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the local server host and origin are accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A payment_request_id is required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown payment request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sandbox/payment-requests/{id}/pay": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "The id returned by createPaymentRequest."
+        }
+      ],
+      "post": {
+        "operationId": "simulatePayment",
+        "summary": "Mark the local fixture paid and emit payment_request.paid once",
+        "tags": [
+          "Sandbox controls"
+        ],
+        "responses": {
+          "200": {
+            "description": "Mark the local fixture paid and emit payment_request.paid once",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequest"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the local server host and origin are accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown payment request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sandbox/payment-requests/{id}/settle": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "The id returned by createPaymentRequest."
+        }
+      ],
+      "post": {
+        "operationId": "simulateSettlement",
+        "summary": "Settle a paid fixture and emit settlement.paid once",
+        "tags": [
+          "Sandbox controls"
+        ],
+        "responses": {
+          "200": {
+            "description": "Settle a paid fixture and emit settlement.paid once",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequest"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the local server host and origin are accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown payment request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Payment must be paid first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreatePaymentRequest": {
+        "type": "object",
+        "required": [
+          "merchant_id",
+          "reference",
+          "amount",
+          "currency"
+        ],
+        "properties": {
+          "merchant_id": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Whitespace is trimmed. The resulting value must be 1\u201380 UTF-16 code units."
+          },
+          "reference": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Whitespace is trimmed. The resulting value must be 1\u201380 UTF-16 code units."
+          },
+          "amount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "ZAR minor units. For example, 845000 is R8,450.00."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "ZAR"
+            ]
+          }
+        },
+        "example": {
+          "merchant_id": "biz_demo_001",
+          "reference": "INV-1048",
+          "amount": 845000,
+          "currency": "ZAR"
+        }
+      },
+      "PaymentRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "merchant_id",
+          "reference",
+          "amount",
+          "currency",
+          "status",
+          "settlement_status",
+          "created_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^pr_"
+          },
+          "merchant_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Nonempty after trimming whitespace."
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Nonempty after trimming whitespace."
+          },
+          "amount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "ZAR minor units. For example, 845000 is R8,450.00."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "ZAR"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "paid"
+            ]
+          },
+          "settlement_status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "settled"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "payment_request_id",
+          "reference",
+          "amount",
+          "currency",
+          "created_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^evt_"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "payment_request.paid",
+              "settlement.paid"
+            ]
+          },
+          "payment_request_id": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Nonempty after trimming whitespace."
+          },
+          "amount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "ZAR minor units. For example, 845000 is R8,450.00."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "ZAR"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "EventList": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

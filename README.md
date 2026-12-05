@@ -1,32 +1,21 @@
-# React + TypeScript + Vite
+# Weft landing page
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The website follows the “Send home. Know it landed.” Lovable design. Its waitlist uses the existing Supabase `public.waitlist_signups` table from that project. The built website and the waitlist endpoint run on the same origin.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22.18 or newer. Run `npm ci`, then `npm run dev`. To enable signup, set the following in `.env.local` and restart Vite.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```dotenv
+SUPABASE_URL=
+SUPABASE_SECRET_KEY=
+VITE_WHATSAPP_JOIN_URL=
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Use the existing project's API URL and a server secret key. A legacy `SUPABASE_SERVICE_ROLE_KEY` also works in place of `SUPABASE_SECRET_KEY`. Keep the key server-side and out of source control. The optional WhatsApp contact link accepts a `https://wa.me/` or `https://chat.whatsapp.com/` URL. Referral sharing works independently of this setting.
+
+## Production
+
+Run `npm run build` and serve it with `npm start` on a Node host. Configure the Supabase variables in the host's server environment. The server uses port 4173 by default or the host's `PORT`. Serving only the `dist` directory will render the page but cannot accept signups because `POST /api/waitlist` needs the server.
+
+The API validates signups, requests only the prior referral code on duplicates, and stores consent with each new signup. It has an in-process request limit per socket address. If running behind a shared ingress or across multiple instances, enforce per-client rate limiting at the ingress. Test a signup on the target host before launching the waitlist.

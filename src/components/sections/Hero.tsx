@@ -1,49 +1,41 @@
-import OrchestrationMap from '../OrchestrationMap'
+import ProductExplorer from '../ProductExplorer'
 
-type HeroProps = {
-  onContact: () => void
-}
-
-export default function Hero({ onContact }: HeroProps) {
+export default function Hero({ onContact }: { onContact: () => void }) {
   return (
-    <section id="product" className="page-container hero">
-      <div className="hero-copy">
-        <div className="availability-badges">
-          <span className="pill pill-live">● Payments: ZA + KE</span>
-          <span className="pill pill-credit">● Credit: in development</span>
-          <span className="pill pill-planned">● Nigeria: planned</span>
+    <div className="border-b border-weft-line">
+      <section
+        id="product"
+        aria-labelledby="hero-heading"
+        className="weft-frame grid items-center gap-[clamp(35px,4.7vw,76px)] py-[clamp(50px,5.8vw,88px)] min-[821px]:grid-cols-[minmax(0,0.91fr)_minmax(0,1.09fr)] max-[820px]:gap-[27px] max-[820px]:py-9 max-[450px]:gap-[22px] max-[450px]:pt-[31px]"
+      >
+        <div className="max-w-[680px]">
+          <h1
+            id="hero-heading"
+            className="mb-[18px] text-[clamp(48px,4.58vw,68px)] leading-[1.01] font-[540] tracking-[-0.066em] text-balance max-[820px]:text-[clamp(42px,7.7vw,64px)]"
+          >
+            Launch financial products{' '}
+            <span className="text-[#09643a]">without building a fintech team.</span>
+          </h1>
+          <p className="mb-[11px] text-[clamp(24px,2.15vw,32px)] leading-[1.15] font-[555] tracking-[-0.047em]">
+            One API &amp; MCP.
+          </p>
+          <p className="max-w-[44ch] text-[clamp(16px,1.2vw,18px)] leading-[1.55] tracking-[-0.026em] text-pretty text-[#42554a]">
+            We handle onboarding, provider contracts and compliance checks for
+            payments and credit. We chase missing documents and follow up with
+            providers. You keep the customer relationship.
+          </p>
+          <div className="mt-[25px] flex flex-wrap items-center gap-[15px] max-[820px]:mt-[17px]">
+            <button type="button" className="weft-cta" onClick={onContact}>
+              Plan your launch <span aria-hidden="true">↓</span>
+            </button>
+            <a className="weft-link" href="/weft-docs.html">
+              Developer guide <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
 
-        <h1>
-          One API.
-          <span className="muted-heading">Financial<br />products</span>
-          inside your
-          <span className="highlight-word">platform.</span>
-        </h1>
-
-        <p className="hero-description">
-          Embed payments and credit into the software your customers already
-          use. Connect once to manage onboarding, money movement and lending
-          workflows.
-        </p>
-
-        <div className="hero-actions">
-          <button className="button button-primary" onClick={onContact}>
-            Talk to us <span aria-hidden="true">→</span>
-          </button>
-          <a href="#api" className="button button-outline">
-            <span className="terminal-symbol" aria-hidden="true">&gt;_</span>
-            Explore the API
-          </a>
-        </div>
-
-        <p className="hero-footnote">
-          For ERP, property, payroll, POS, commerce and fintech teams building
-          in Africa. Licensed lending partners provide capital.
-        </p>
-      </div>
-
-      <OrchestrationMap />
-    </section>
+        <ProductExplorer />
+      </section>
+    </div>
   )
 }

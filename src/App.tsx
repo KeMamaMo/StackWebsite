@@ -1,58 +1,63 @@
 import Navbar from './components/sections/Navbar'
 import Hero from './components/sections/Hero'
-import IntegrationProblem from './components/sections/IntegrationProblem'
-import Payments from './components/sections/Payments'
-import Credit from './components/sections/Credit'
-import Infrastructure from './components/sections/Infrastructure'
-import Developers from './components/sections/Developers'
-import Solutions from './components/sections/Solutions'
-import Operations from './components/sections/Operations'
-import Company from './components/sections/Company'
+import LandingSections from './components/sections/LandingSections'
 import Contact from './components/sections/Contact'
-import Footer from './components/sections/Footer'
 
 export default function App() {
   function openContact() {
-    const section = document.getElementById('contact')
-    const heading = document.getElementById('contact-heading')
+    const heading = document.getElementById('launch-heading')
 
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-
-    section?.scrollIntoView({
-      behavior: reducedMotion ? 'auto' : 'smooth',
-      block: 'start',
+    heading?.focus({ preventScroll: true })
+    heading?.scrollIntoView({
+      block: 'center',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
     })
-
-    if (heading) {
-      heading.setAttribute('tabindex', '-1')
-      heading.focus({ preventScroll: true })
-    }
   }
 
   return (
-    <>
-      <a className="skip-link" href="#main-content">
+    <div id="top" className="min-h-screen bg-white font-sans text-weft-ink">
+      <a
+        className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-white focus:p-3"
+        href="#main"
+      >
         Skip to content
       </a>
 
       <Navbar onContact={openContact} />
 
-      <main id="main-content">
+      <main id="main" tabIndex={-1}>
         <Hero onContact={openContact} />
-        <IntegrationProblem />
-        <Payments />
-        <Credit />
-        <Infrastructure />
-        <Developers />
-        <Solutions />
-        <Operations />
-        <Company />
+        <LandingSections />
         <Contact />
       </main>
 
-      <Footer />
-    </>
+      <footer className="border-t border-weft-line">
+        <div className="weft-frame flex min-h-24 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5">
+          <a
+            href="#top"
+            aria-label="Weft home"
+            className="inline-flex items-center gap-1 text-[28px] font-semibold tracking-[-2px]"
+          >
+            <span aria-hidden="true" className="inline-block -rotate-[25deg] text-[#08884d]">
+              ≋
+            </span>
+            weft
+          </a>
+
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap gap-x-6 text-[13px] [&_a]:py-2 [&_a:hover]:underline"
+          >
+            <a href="/weft-docs.html">API docs</a>
+            <a href="/weft-about.html">About us</a>
+            <a href="/weft-scenarios.html">Product previews</a>
+            <a href="/weft-workspace.html">Workspace</a>
+            <a href="#launch">Contact Weft</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
   )
 }

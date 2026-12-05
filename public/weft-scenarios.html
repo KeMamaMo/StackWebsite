@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-ZA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try a sample payment, payout or South African credit application. See what your customer does and what your platform receives.">
+<title>Product examples · Weft</title>
+<style>
+@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-family:Inter,Arial,sans-serif;color:#13241b;background:#fff}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,p{margin:0}button,input{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #16925b;outline-offset:4px}[hidden]{display:none!important}
+.skip-link{position:fixed;top:-100px;left:12px;padding:10px 15px;background:#fff;z-index:5}.skip-link:focus{top:7px}
+.nav{border-bottom:1px solid #dce4dd}.nav-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:1248px;margin:auto;padding:0 clamp(20px,4vw,56px);min-height:68px}
+.brand{display:inline-flex;align-items:center;gap:4px;font-size:32px;font-weight:650;letter-spacing:-.093em;line-height:1.2}.brand span{font-family:Arial,sans-serif;color:#09874c;font-size:32px;letter-spacing:-.08em;transform:translateY(-1px)}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:550}.nav-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px}.nav-links a:hover{text-decoration:underline;text-underline-offset:4px}
+#scenarios{max-width:870px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(18px,4vw,36px) 60px}
+.page-heading h1{font-size:clamp(44px,6.7vw,78px);font-weight:530;letter-spacing:-.074em;line-height:.99}
+.page-heading p{font-size:clamp(16px,2vw,19px);line-height:1.48;color:#4e6055;max-width:660px;margin-top:16px}
+.page-heading{margin-bottom:clamp(24px,3.3vw,38px)}
+@media(max-width:450px){.nav-inner{min-height:58px;gap:12px}.nav-links{gap:16px;font-size:13px}.brand,.brand span{font-size:27px}}
+</style>
+<style>
+#scenarios #workflow{--live:#25df8e;--deep:#0a3e2a;--keyline:#dce4df;container-type:inline-size;min-width:0;align-self:center;color:#14281f}#scenarios .demo-tabs{display:flex;gap:4px;border-bottom:1px solid #c6d4cc;align-items:stretch;margin-bottom:10px}#scenarios .demo-tab{flex:1;min-height:43px;padding:6px 2px;background:#fff;color:#52645a;font-size:13px;font-weight:560;position:relative;display:inline-flex;gap:7px;align-items:center;justify-content:center;white-space:nowrap}#scenarios .demo-tab[aria-selected=true]{color:#073b25}#scenarios .demo-tab[aria-selected=true]:after{position:absolute;content:"";bottom:-1px;left:0;right:0;height:3px;background:#09ab65}#scenarios .demo-tab:hover{background:#f3fbf6}#scenarios .demo-tab svg,#scenarios .demo-icon{width:16px;height:16px;display:inline-block;flex-shrink:0;vertical-align:middle}#scenarios .demo-stage{padding:16px clamp(12px,3cqw,26px) 15px;border:1px solid #a8ddc3;border-radius:9px;background-color:#c9f6db;background-image:radial-gradient(#609e7a40 .7px,transparent .9px),linear-gradient(115deg,#e6ffef 0%,#c9f7db 52%,#93ebba 100%);background-size:10px 10px,cover}#scenarios .demo-bar,#scenarios .demo-note,#scenarios .screen-brand,#scenarios .portal-header,#scenarios .ledger-top,#scenarios .ledger-ref,#scenarios .ledger-foot,#scenarios .portal-detail,#scenarios .demo-action,#scenarios .desk-action,#scenarios .ledger-line,#scenarios .demo-replay{display:flex;align-items:center}#scenarios .demo-bar{min-height:29px;justify-content:space-between}#scenarios .demo-label{display:flex;align-items:center;gap:7px;font:590 10px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#205037}#scenarios .demo-label:before{content:"";width:7px;height:7px;border-radius:50%;background:#0a9552}#scenarios .demo-replay{background:#fff8;border:1px solid #accfb8;border-radius:4px;color:#204f37;gap:5px;padding:6px 8px;font:550 11px/1.4 Inter,Arial,sans-serif;min-height:30px}#scenarios .demo-replay[disabled]{visibility:hidden}#scenarios .demo-replay svg{width:13px;height:13px}#scenarios .demo-pair{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);align-items:center;position:relative;padding:20px 0 18px;min-height:330px;isolation:isolate}#scenarios .portal{position:relative;z-index:1;border:1px solid #c6d1c8;border-radius:15px;background:#fff;box-shadow:0 14px 28px -12px #284e334d,0 2px 5px #284e3310;overflow:hidden;margin-top:26px}#scenarios .portal-header{gap:8px;border-bottom:1px solid var(--keyline);padding:11px 13px;background:#fcfefc}#scenarios .screen-brand{gap:7px;font-size:13px;font-weight:650;letter-spacing:-.035em}#scenarios .app-mark{width:25px;height:25px;background:#153929;color:#e6fff0;display:grid;place-items:center;border-radius:6px}#scenarios .portal-body{padding:16px 14px 14px}#scenarios .portal-role,#scenarios .ledger-ref,#scenarios .receipt-id{font:520 10px/1.4 var(--mono);color:#55675d}#scenarios .portal-role{text-transform:uppercase;letter-spacing:.05em}#scenarios .portal h3{font-size:clamp(16px,3cqw,22px);line-height:1.14;letter-spacing:-.05em;font-weight:570;margin:5px 0 7px}#scenarios .portal-amount{font-weight:550;letter-spacing:-.075em;font-size:clamp(25px,5.5cqw,36px);line-height:1.16;white-space:nowrap}#scenarios .portal-amount .cents{font-size:.65em;letter-spacing:-.035em}#scenarios .portal-detail{font-size:11.5px;color:#4e6255;line-height:1.4;margin:6px 0 14px}#scenarios .receipt-id{padding:9px 0 0;border-top:1px dashed #c3d0c6;display:flex;justify-content:space-between;gap:5px;align-items:baseline}#scenarios .demo-action,#scenarios .desk-action{border-radius:5px;justify-content:center;gap:7px;min-height:38px;font-size:12px;font-weight:650;line-height:1.2;text-align:center}#scenarios .demo-action{width:100%;margin-top:13px;background:var(--live);color:#0a3322;padding:9px}#scenarios .demo-action:hover:not(:disabled){background:#12ce7d}#scenarios .demo-action:disabled{background:#e6ede8;color:#5f6d63;cursor:default}#scenarios .demo-action svg{width:14px}#scenarios .consent-check{display:flex;gap:7px;align-items:flex-start;font-size:11px;line-height:1.45;margin-top:12px}#scenarios .consent-check input{margin:1px 0 0;accent-color:#087645;width:15px;height:15px;flex:none}#scenarios .transfer-details{list-style:none;padding:0;margin:8px 0 0}#scenarios .transfer-details li{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:11px;padding:4px 0;border-bottom:1px solid #e7ede8}#scenarios .transfer-details strong{font-weight:550}#scenarios .receipt-done{margin-top:13px;font-size:11.5px;font-weight:600;color:#075834;display:flex;align-items:center;gap:6px}#scenarios .ledger{z-index:0;align-self:start;margin-top:0;margin-left:-15px;border:1px solid #bacdc0;border-radius:8px;overflow:hidden;background:white;box-shadow:0 5px 16px #21492d11}#scenarios .ledger-top{justify-content:space-between;padding:10px 13px 10px 26px;border-bottom:1px solid #dce5dd;background:#f6faf6;gap:8px;color:#395044;font-size:11px}#scenarios .ledger-top .screen-brand{font-size:12px}#scenarios .ledger-top svg{width:14px;height:14px}#scenarios .ledger-body{padding:16px 13px 15px 28px}#scenarios .ledger h3{font-size:clamp(17px,3.05cqw,24px);letter-spacing:-.055em;line-height:1.12;font-weight:570}#scenarios .ledger-ref{margin:5px 0 12px}#scenarios .record-state{display:inline-flex;align-items:center;gap:6px;border-radius:4px;background:#eef3ef;color:#405046;padding:4px 7px;font-size:10.5px;font-weight:570}#scenarios .record-state[data-active=true]{background:#c3f6d8;color:#095333}#scenarios .record-state:before{content:"";width:6px;height:6px;border:1px solid currentColor;border-radius:50%}#scenarios .record-state[data-active=true]:before{background:currentColor}#scenarios .ledger-list{margin:12px 0 0}#scenarios .ledger-line{justify-content:space-between;gap:6px;padding:8px 0;border-top:1px solid #e0e8e2;font-size:11px;line-height:1.25}#scenarios .ledger-line dt{color:#617166}#scenarios .ledger-line dd{margin:0;font-weight:550;text-align:right}#scenarios .desk-action{border:1px solid #4c8668;background:#fff;color:#105d37;width:100%;padding:7px 5px;margin-top:8px}#scenarios .desk-action:hover{background:#e1f8e9}#scenarios .demo-note{border-top:1px solid #83b79780;gap:8px;padding-top:12px;color:#244c34;font-size:12px;line-height:1.45;min-height:43px}#scenarios .demo-note svg{height:15px;width:15px}#scenarios .demo-stage [hidden]{display:none!important}#scenarios .demo-stage :focus-visible{outline-offset:2px}@container (min-width:560px){#scenarios .demo-pair{padding-inline:9px}#scenarios .portal{margin-bottom:3px}#scenarios .portal-body{padding:18px 18px 17px}#scenarios .ledger-body{padding:18px 19px 18px 32px}#scenarios .demo-note{font-size:13px}#scenarios .demo-action,#scenarios .desk-action{min-height:41px}#scenarios .ledger-line{font-size:12px;padding:9px 0}}@container (max-width:460px){#scenarios .demo-stage{position:relative;padding:10px 11px}#scenarios .demo-replay{position:absolute;bottom:10px;right:11px;min-height:38px}#scenarios .demo-stage:has(.demo-replay:not(:disabled)) .demo-note{padding-right:74px;min-height:44px}#scenarios .demo-tab{font-size:12px;gap:4px}#scenarios .demo-tab svg{width:13px}#scenarios .demo-pair{display:flex;flex-direction:column;padding:10px 0 13px;gap:10px;min-height:0}#scenarios .portal,#scenarios .ledger{margin:0;width:94%;align-self:flex-start;box-shadow:0 3px 9px #224c3511}#scenarios .portal{border-radius:9px}#scenarios .ledger{align-self:flex-end}#scenarios .portal-header,#scenarios .ledger-top{padding:8px 12px}#scenarios .portal-body{padding:12px}#scenarios .ledger-body{padding:12px}#scenarios .portal-detail{margin:4px 0 9px}#scenarios .portal h3{font-size:18px}#scenarios .portal-amount{font-size:27px}#scenarios .ledger h3{font-size:18px}#scenarios .ledger-ref{display:inline-flex;margin:4px 6px 6px 0}#scenarios .record-state{margin-bottom:5px}#scenarios .ledger-line{padding:6px 0}#scenarios .ledger-list{margin-top:3px}#scenarios .demo-action,#scenarios .desk-action{min-height:44px}#scenarios .demo-note{min-height:36px;padding-top:8px}#scenarios .demo-tab{min-height:44px}#scenarios .demo-replay{padding:7px 8px}#scenarios .ledger-ref,#scenarios .portal-role,#scenarios .receipt-id{font-size:10px}}@container (max-width:315px){#scenarios .demo-tab{font-size:11px}#scenarios .demo-tab svg{display:none}}#scenarios .demo-stage{border-color:#b0cebb;background-color:#f3fbf5;background-image:linear-gradient(90deg,#9abfa326 1px,transparent 1px),linear-gradient(#9abfa326 1px,transparent 1px);background-size:19px 19px}#scenarios .demo-label{color:#26503a}#scenarios .demo-pair{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center}#scenarios .portal{border:1px solid #c4d6c9;border-radius:10px;margin-top:25px}#scenarios .portal-header{background:#fff}#scenarios .portal-role{font-size:10px}#scenarios .ledger{margin-left:-10px;border-radius:8px;color:#eef8f1;background:#132c21;border-color:#153d29;box-shadow:0 8px 20px -10px #32543d60}#scenarios .ledger-top{padding-block:11px;background:#173729;border-color:#385244;color:#c8dacf}#scenarios .ledger-top .screen-brand{font-weight:480;gap:8px;letter-spacing:0}#scenarios .console-brand{color:#fcfffd;font-size:17px;font-weight:620;letter-spacing:-.08em}#scenarios .console-path{color:#7b9e87}#scenarios .ledger-ref{color:#b4cdbd}#scenarios .ledger .record-state{background:#264636;color:#cce7d7}#scenarios .ledger .record-state[data-active=true]{background:#174e33;color:#86f0ad}#scenarios .ledger-line{border-color:#375043}#scenarios .ledger-line dt{color:#bfd0c5}#scenarios .ledger-line dd{color:#f2f8f4}#scenarios .ledger-list{margin:8px 0 0}#scenarios .event-packet{margin:14px 0 11px;padding-left:10px;border-left:2px solid #36df88}#scenarios .event-label{font:510 10px/1.5 var(--mono);color:#adcfb9;display:block}#scenarios .event-packet code{display:block;font:490 clamp(11px,2.1cqw,14px)/1.55 var(--mono);color:#88f3b5;overflow-wrap:anywhere}#scenarios .event-packet code[data-empty=true]{color:#e1ece5;font-family:inherit;font-size:12px}#scenarios .desk-action{background:#bff4d0;color:#123b24;border-color:#9cdab4}#scenarios .desk-action:hover{background:#d7ffdf}#scenarios .demo-note{border-top-color:#bacfc0}@container (max-width:460px){#scenarios .ledger{margin:0}#scenarios .portal{margin:0}#scenarios .event-packet{margin:8px 0}#scenarios .ledger-body{padding-bottom:13px}#scenarios .ledger-top{padding-block:8px}}
+
+</style>
+<style>
+@container (min-width:560px){
+ #scenarios .demo-tab{font-size:15px;min-height:49px}
+ #scenarios .demo-pair{padding:22px 12px;align-items:center}
+ #scenarios .portal-header,#scenarios .ledger-top{padding-block:14px}
+ #scenarios .screen-brand{font-size:15px}#scenarios .portal-body{padding:22px}#scenarios .ledger-body{padding:22px 23px 22px 32px}
+ #scenarios .portal h3,#scenarios .ledger h3{font-size:25px}
+ #scenarios .portal-amount{font-size:39px}#scenarios .portal-detail,#scenarios .demo-action,#scenarios .desk-action,#scenarios .ledger-line,#scenarios .consent-check,#scenarios .demo-note{font-size:14px}
+ #scenarios .receipt-id,#scenarios .ledger-ref,#scenarios .record-state,#scenarios .portal-role,#scenarios .event-label{font-size:12px}
+}
+@container(max-width:355px){#scenarios .demo-tab svg{display:none}}
+</style>
+</head><body><a class="skip-link" href="#scenarios">Skip to previews</a>
+<header class="nav"><div class="nav-inner"><a class="brand" href="./" aria-label="Weft home"><span aria-hidden="true">≋</span>weft</a>
+<nav class="nav-links" aria-label="Main"><a href="./">Home</a><a href="weft-docs.html">Developer docs <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="scenarios"><div class="page-heading"><h1>Product examples</h1><p>Try a payment, a payout or a South African credit application. Each example uses sample data to show what your customer does and what your platform receives.</p></div>
+<section id="workflow" aria-label="Product capability previews">
+ <div class="demo-tabs" role="tablist" aria-label="Choose a capability preview">
+  <button class="demo-tab" type="button" role="tab" id="flow-collect" data-hero-tab="collect" aria-controls="flow-screen" aria-selected="true">Collect a payment</button>
+  <button class="demo-tab" type="button" role="tab" id="flow-payout" data-hero-tab="payout" aria-controls="flow-screen" aria-selected="false" tabindex="-1">Send a payout</button>
+  <button class="demo-tab" type="button" role="tab" id="flow-credit" data-hero-tab="credit" aria-controls="flow-screen" aria-selected="false" tabindex="-1">Offer credit</button>
+ </div>
+ <div id="flow-screen" class="demo-stage" role="tabpanel" aria-labelledby="flow-collect">
+  <div class="demo-bar"><span class="demo-label">Simulated records</span><button type="button" id="hero-replay" class="demo-replay" disabled>↺ Replay</button></div>
+  <div class="demo-pair">
+   <article class="portal" aria-label="Embedded customer screen">
+    <div class="portal-header"><div class="screen-brand"><span class="app-mark" id="app-mark" aria-hidden="true"></span><span id="app-name"></span></div></div>
+    <div class="portal-body"><span class="portal-role" id="customer-role"></span><h3 id="customer-title"></h3><div id="customer-content"></div>
+     <label class="consent-check" id="consent-wrap" hidden><input type="checkbox" id="credit-consent"> I agree to share these sample business details with the lender for this application.</label>
+     <button class="demo-action" type="button" id="customer-action"></button><div class="receipt-done" id="customer-result" hidden></div>
+    </div>
+   </article>
+   <article class="ledger" aria-label="Weft integration output">
+    <div class="ledger-top"><span class="screen-brand"><span class="console-brand">weft</span><span class="console-path">/</span> API &amp; events</span></div>
+    <div class="ledger-body"><h3 id="ledger-title"></h3><div class="ledger-ref" id="ledger-ref"></div><span id="platform-state" class="record-state"></span>
+     <div class="event-packet"><span class="event-label" id="event-label">Latest event</span><code id="event-name"></code></div>
+     <dl class="ledger-list" id="ledger-rows"></dl>
+     <button type="button" class="desk-action" id="platform-action" hidden></button><a class="desk-action" href="weft-docs.html#credit-assessments" id="credit-guide" hidden>Read the credit guide <span aria-hidden="true">↗</span></a>
+    </div>
+   </article>
+  </div>
+  <div class="demo-note" role="status" aria-live="polite" aria-atomic="true"><span aria-hidden="true">↳</span><span id="demo-instruction"></span></div>
+ </div>
+</section>
+<script>
+(() => {
+ const root = document.getElementById('workflow');
+ const byId = id => document.getElementById(id);
+ const tabs = [...root.querySelectorAll('[role="tab"]')];
+ const marks = {
+   collect: '<path d="M3 13v5h16v-5M11 3v10m-4-4 4 4 4-4"/>',
+   payout: '<path d="M3 6h14M3 11h10M3 16h7m6-3 4 3-4 3m-5-3h9"/>',
+   credit: '<path d="M3 18h16M5 14l4-5 3 2 5-7m-4 0h4v4"/>'
+ };
+ const checkMark = '<svg class="demo-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="m6 10 2.6 2.6L14 7"/></svg>';
+ function icon(key){return '<svg class="demo-icon" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+marks[key]+'</svg>';}
+ const ref = (label,id) => '<div class="receipt-id"><span>'+label+'</span><strong>'+id+'</strong></div>';
+ const amount = value => '<div class="portal-amount">'+value+'</div>';
+ const detail = value => '<p class="portal-detail">'+value+'</p>';
+ const paymentAmount = amount('R8,450<span class="cents">.00</span>');
+ const payoutAmount = amount('R6,200<span class="cents">.00</span>');
+ const creditAmount = amount('R50,000');
+ const flows = {
+   collect:{
+     role:'Embedded checkout',ledger:'Payment request',id:'pr_demo_1048',customerAction:'Pay sample invoice →',platformAction:'Simulate settlement →',
+     screens:[
+       {title:'Pay an invoice',body:paymentAmount+detail('Payable to Business 001')+ref('Reference','INV-1048'),state:'Awaiting payment',event:null,rows:[['Reference','INV-1048'],['Settlement','Pending']],note:'Pay the sample invoice to see the event your platform receives.'},
+       {title:'Payment received',body:paymentAmount+detail('Paid to Business 001')+ref('Receipt for','INV-1048'),done:'Payment confirmed',state:'Paid',event:'payment_request.paid',rows:[['Reference','INV-1048'],['Settlement','Pending']],note:'Your platform can mark the invoice paid. Bank settlement is still pending.'},
+       {title:'Payment received',body:paymentAmount+detail('Paid to Business 001')+ref('Receipt for','INV-1048'),done:'Payment confirmed',state:'Reconciled',event:'settlement.paid',rows:[['Reference','INV-1048'],['Matched amount','R8,450.00']],note:'The bank settlement matches the original payment reference and amount.'}
+     ]},
+   payout:{
+     role:'Embedded payouts',ledger:'Payout details',id:'po_demo_1108',customerAction:'Authorise sample payout →',platformAction:'Simulate delivery →',
+     screens:[
+       {title:'Send a payout',body:payoutAmount+detail('Recipient · Business 002')+ref('Reference','OUT-1108'),state:'Ready to authorise',event:null,rows:[['Reference','OUT-1108'],['Recipient','Business 002']],note:'Authorise this sample payout to see when the money leaves the business.'},
+       {title:'Payout in progress',body:payoutAmount+detail('Recipient · Business 002')+ref('Reference','OUT-1108'),done:'Payout accepted',state:'Processing',event:'payout.processing',rows:[['Reference','OUT-1108'],['Delivery','In progress']],note:'Weft has returned the processing event. Simulate delivery to see the final status.'},
+       {title:'Payout delivered',body:payoutAmount+detail('Received by Business 002')+ref('Reference','OUT-1108'),done:'Delivery confirmed',state:'Delivered',event:'payout.paid',rows:[['Reference','OUT-1108'],['Amount paid','R6,200.00']],note:'The same payout reference carries through to delivery.'}
+     ]},
+   credit:{
+     role:'South African credit · Sample application',ledger:'Credit assessment',id:'ca_demo_0218',customerAction:'Request sample review →',
+     screens:[
+       {title:'Request working capital',body:creditAmount+detail('Requested by Business 001'),state:'Awaiting consent',event:null,rows:[['Reference','CR-0218'],['Assessment','Draft']],note:'Choose whether to share these sample business details with the lender.'},
+       {title:'Application submitted',body:creditAmount+detail('Requested by Business 001')+ref('Application','CR-0218'),done:'Submitted for review',state:'Awaiting lender review',event:'assessment.created',rows:[['Reference','CR-0218'],['Lender decision','Pending']],note:'The platform can track the assessment. The lender makes the credit decision.'}
+     ]}
+ };
+ const progress={collect:0,payout:0,credit:0};
+ const routes={collect:'collections',payout:'payouts',credit:'credit'};
+ let active='collect', consent=false;
+ function render(){
+   const flow=flows[active], step=progress[active];
+   const screen=flow.screens[step];
+   byId('app-mark').innerHTML=icon(active);byId('app-name').textContent='Your platform';byId('customer-role').textContent=flow.role;
+   byId('customer-title').textContent=screen.title;byId('customer-content').innerHTML=screen.body;
+   byId('ledger-title').textContent=flow.ledger;byId('ledger-ref').textContent=flow.id;byId('platform-state').textContent=active==='credit'&&consent&&step===0?'Ready to submit':screen.state;
+   const showRead=active==='collect'&&step===0;
+   byId('event-label').textContent=showRead?'API response':'Latest event';
+   byId('event-name').textContent=screen.event||(showRead?'{"status": "open"}':'Waiting for an action');
+   byId('event-name').dataset.empty=String(!screen.event&&!showRead);
+   byId('platform-state').dataset.active=String(step>0);
+   byId('ledger-rows').innerHTML=screen.rows.map(([key,value])=>'<div class="ledger-line"><dt>'+key+'</dt><dd>'+value+'</dd></div>').join('');
+   byId('consent-wrap').hidden=active!=='credit'||step!==0;byId('credit-consent').checked=consent;
+   const customer=byId('customer-action');customer.textContent=flow.customerAction;customer.hidden=step!==0;customer.disabled=active==='credit'&&!consent;
+   byId('customer-result').hidden=!screen.done;byId('customer-result').innerHTML=screen.done?checkMark+screen.done:'';
+   const platform=byId('platform-action');platform.hidden=step!==1||!flow.platformAction;platform.textContent=flow.platformAction||'';
+   byId('credit-guide').hidden=active!=='credit'||step===0;
+   byId('hero-replay').disabled=step===0&&!(active==='credit'&&consent);
+   byId('demo-instruction').textContent=screen.note;
+ }
+ function select(tab, updateAddress=true){
+   active=tab.dataset.heroTab;
+   if(updateAddress && location.hash!=='#'+routes[active]) location.hash=routes[active];
+   tabs.forEach(item=>{const selected=item===tab;item.tabIndex=selected?0:-1;item.setAttribute('aria-selected',String(selected));});
+   byId('flow-screen').setAttribute('aria-labelledby',tab.id);render();
+ }
+ tabs.forEach((tab,index)=>{
+   tab.insertAdjacentHTML('afterbegin',icon(tab.dataset.heroTab));
+   tab.addEventListener('click',()=>select(tab));
+   tab.addEventListener('keydown',event=>{
+     const next={ArrowRight:(index+1)%tabs.length,ArrowLeft:(index+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[event.key];
+     if(next===undefined)return;event.preventDefault();tabs[next].focus();select(tabs[next]);
+   });
+ });
+ byId('credit-consent').addEventListener('change',event=>{consent=event.target.checked;render();});
+ byId('customer-action').addEventListener('click',()=>{
+   if(progress[active]!==0||(active==='credit'&&!consent))return;
+   progress[active]=1;render();
+   byId(active==='credit'?'credit-guide':'platform-action').focus({preventScroll:true});
+ });
+ byId('platform-action').addEventListener('click',()=>{
+   if(active==='credit'||progress[active]!==1)return;
+   progress[active]=2;render();byId('hero-replay').focus({preventScroll:true});
+ });
+ byId('hero-replay').addEventListener('click',()=>{
+   progress[active]=0;if(active==='credit')consent=false;render();
+   byId(active==='credit'?'credit-consent':'customer-action').focus({preventScroll:true});
+ });
+ function openFromAddress(){
+   const fragment=location.hash.slice(1);
+   const tab=tabs.find(item=>routes[item.dataset.heroTab]===fragment||item.dataset.heroTab===fragment);
+   select(tab||tabs[0],false);
+ }
+ window.addEventListener('hashchange',openFromAddress);
+ openFromAddress();
+})();
+</script>
+</main></body></html>
