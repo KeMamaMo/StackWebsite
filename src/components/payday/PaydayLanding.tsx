@@ -1,3 +1,4 @@
+import TransferDemo from './TransferDemo'
 import WaitlistForm from './WaitlistForm'
 import './payday.css'
 
@@ -26,57 +27,38 @@ function Logo() {
   )
 }
 
-function PhonePreview() {
-  return (
-    <div
-      className="payday-phone"
-      role="img"
-      aria-label="Example transfer. You send 1,200 rand. Mama gets 65 US dollars and 68 cents. Wallet name checked. Landed at 10:24."
-    >
-      <div aria-hidden="true">
-        <div className="payday-phone-bar"><span>9:41</span><span>100%</span></div>
-        <Logo />
-        <p className="payday-label">Send home</p>
-        <p className="payday-phone-receives">Mama gets</p>
-        <strong className="payday-phone-amount">US$65.68</strong>
-        <p className="payday-phone-sends">You send <strong>R1,200</strong></p>
-        <div className="payday-phone-recipient">
-          <p>Wallet name checked</p>
-          <strong>Grace Ncube</strong>
-        </div>
-        <p className="payday-phone-status">Landed · 10:24</p>
-        <p className="payday-label payday-phone-caption">Example transfer</p>
-      </div>
-    </div>
-  )
-}
-
 const whatsappUrl = import.meta.env.VITE_WHATSAPP_JOIN_URL || ''
 
 export default function PaydayLanding() {
   return (
     <div className="payday-page">
-      <header className="payday-header"><Logo /></header>
+      <header className="payday-header">
+        <Logo />
+        <nav className="header-nav" aria-label="Main">
+          <a href="#demo">See how it works</a>
+          <a className="header-cta" href="#join">Join the waitlist</a>
+        </nav>
+      </header>
       <main>
         <section className="payday-hero" aria-labelledby="payday-title">
           <div className="payday-copy">
             <p className="payday-label">Early access · South Africa to Zimbabwe</p>
-            <h1 id="payday-title">Send home.<br /> Know it landed.</h1>
+            <h1 id="payday-title">Send home.<br /> <span>Know it landed.</span></h1>
             <p className="payday-intro">
               We’re building a way to send money from South Africa straight to your family’s EcoCash
               wallet in Zimbabwe. See what you’ll pay in rand, what they’ll get in US dollars, and
               when it reaches their wallet.
             </p>
-            <div className="payday-join">
-              <WaitlistForm />
-              {/^https:\/\/(?:wa\.me|chat\.whatsapp\.com)\//.test(whatsappUrl) && (
-                <a className="payday-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">
-                  Contact Weft on WhatsApp
-                </a>
-              )}
-            </div>
           </div>
-          <div className="payday-preview"><PhonePreview /></div>
+          <TransferDemo logo={<Logo />} />
+          <div className="payday-join" id="join" tabIndex={-1}>
+            <WaitlistForm />
+            {/^https:\/\/(?:wa\.me|chat\.whatsapp\.com)\//.test(whatsappUrl) && (
+              <a className="payday-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">
+                Contact Weft on WhatsApp
+              </a>
+            )}
+          </div>
         </section>
 
         <section className="pilot-section" aria-labelledby="pilot-title">

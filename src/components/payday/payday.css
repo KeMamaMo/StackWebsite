@@ -1,128 +1,200 @@
 :root {
-  --payday-ink: #0b0b0f;
-  --payday-navy: #131b2e;
-  --payday-slate: #55555c;
-  --payday-muted: #6b6b72;
-  --payday-line: #e1e1e6;
-  --payday-background: #f2f2f4;
-  --payday-tint: #eef0f7;
-  --payday-display: "Inter Tight", Inter, system-ui, sans-serif;
-  --payday-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
-  color: var(--payday-ink);
-  background: var(--payday-background);
-  font-family: Inter, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+  --ink: #10182a;
+  --muted: #525c6b;
+  --line: #dce2eb;
+  --paper: #f6f8fb;
+  --navy: #152747;
+  --mint: #c2f3d9;
+  --blue: #265894;
+  font: 16px/1.5 Inter,system-ui,sans-serif;
+  background: var(--paper);
+  color: var(--ink);
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; }
-button, input, select { font: inherit; }
-.payday-page { max-width: 1120px; margin-inline: auto; padding-inline: 40px; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
-.payday-header { padding-top: 48px; }
+body, p, h1, h2, h3 {
+  margin: 0;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #417ad0;
+  outline-offset: 4px;
+}
+
+a {
+  color: inherit;
+}
+
+.payday-page {
+  width: min(1240px,100%);
+  padding-inline: clamp(16px,4vw,48px);
+  margin-inline: auto;
+}
+
+.payday-header {
+  min-height: 82px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+}
 
 .payday-logo {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 800 22px/1 var(--payday-display);
-}
-
-.payday-logo svg { flex: 0 0 auto; }
-
-.payday-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 80px;
-  padding-block: 52px 64px;
-}
-
-.payday-page :is(h1, h2, h3, p) { margin: 0; }
-
-.payday-label {
-  color: var(--payday-muted);
-  font: 400 11px/1.5 var(--payday-mono);
-  text-transform: uppercase;
-}
-
-.payday-page :is(h1, h2, h3) {
-  font-family: var(--payday-display);
-  font-weight: 800;
-}
-
-.payday-page h1 {
-  margin-top: 16px;
-  font-size: clamp(2.65rem, 4.6vw, 4rem);
+  font-weight: 850;
+  font-size: 25px;
+  letter-spacing: -.065em;
   line-height: 1;
 }
 
-.payday-page .payday-intro {
-  max-width: 470px;
-  margin-top: 20px;
-  color: var(--payday-slate);
-  font-size: 17px;
-  line-height: 1.6;
+.payday-logo svg {
+  flex: none;
 }
 
-.payday-join { margin-top: 30px; }
-.payday-whatsapp { display: inline-block; margin-top: 14px; color: var(--payday-navy); font-weight: 600; }
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px,3vw,32px);
+  font-size: .92rem;
+  font-weight: 650;
+}
+
+.header-nav a {
+  text-decoration: none;
+}
+
+.header-nav a:first-child:hover {
+  text-decoration: underline;
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid #a5b4ca;
+  border-radius: 100px;
+  padding: 8px 15px;
+  white-space: nowrap;
+  transition: background .2s,color .2s;
+}
+
+.header-cta:hover {
+  background: var(--navy);
+  color: white;
+}
+
+.payday-hero {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.06fr);
+  grid-template-areas: "copy demo" "join demo";
+  align-items: start;
+  column-gap: clamp(26px,5vw,72px);
+  row-gap: 24px;
+  padding: clamp(32px,6vw,72px) 0 55px;
+}
+
+.payday-copy {
+  grid-area: copy;
+  animation: payday-appear .62s both;
+}
+
+.payday-join {
+  grid-area: join;
+  animation: payday-appear .62s .13s both;
+  scroll-margin-top: 24px;
+}
+
+.payday-label {
+  color: #365b82;
+  font-size: .8rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(2.85rem,5.65vw,5.4rem);
+  line-height: .98;
+  letter-spacing: -.078em;
+  margin: 14px 0 17px;
+  font-weight: 850;
+}
+
+h1 span {
+  color: var(--blue);
+}
+
+.payday-intro {
+  color: var(--muted);
+  max-width: 44ch;
+  font-size: 1.04rem;
+}
 
 .waitlist-card {
-  padding: 24px;
-  border: 1px solid var(--payday-line);
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
   background: white;
+  padding: clamp(14px,2.3vw,23px);
+  box-shadow: 0 12px 32px #22385409;
 }
 
-.waitlist-fields,
-.waitlist-options {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
+.waitlist-fields, .waitlist-options {
   border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
 }
 
 .waitlist-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  display: grid;
+  gap: 14px;
 }
 
 .waitlist-contact {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr);
+  gap: 12px;
 }
 
 .waitlist-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
 }
 
-.waitlist-field label,
-.waitlist-options legend {
-  font-size: 14px;
-  font-weight: 500;
+.waitlist-field label, .waitlist-options legend {
+  font-weight: 650;
+  font-size: .875rem;
 }
 
-.waitlist-field input,
-.waitlist-phone-field {
+.waitlist-field input, .waitlist-phone-field {
   width: 100%;
-  height: 48px;
-  border: 1px solid var(--payday-line);
-  border-radius: 6px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
   color: inherit;
   background: white;
+  min-width: 0;
 }
 
 .waitlist-field input {
-  min-width: 0;
-  padding-inline: 12px;
+  padding-inline: 10px;
 }
-
-.waitlist-field input::placeholder { color: var(--payday-muted); }
 
 .waitlist-phone-field {
   display: flex;
@@ -133,285 +205,626 @@ button, input, select { font: inherit; }
   height: 100%;
   border: 0;
   background: transparent;
-  border-radius: 0 6px 6px 0;
 }
 
 .waitlist-phone-field select {
-  appearance: none;
+  align-self: stretch;
+  flex: none;
   width: 66px;
-  flex-shrink: 0;
-  padding: 2px 18px 2px 8px;
   border: 0;
-  border-right: 1px solid var(--payday-line);
-  border-radius: 0;
-  background: transparent;
-  color: var(--payday-slate);
-  font-size: 13px;
-  cursor: pointer;
+  border-right: 1px solid var(--line);
+  padding-inline: 4px;
+  background: white;
+  color: var(--ink);
+  font-size: .82rem;
 }
 
-.waitlist-phone-field { position: relative; }
-.waitlist-phone-field::before {
-  position: absolute;
-  left: 51px;
-  top: 19px;
-  width: 6px;
-  height: 6px;
-  border-right: 1px solid var(--payday-slate);
-  border-bottom: 1px solid var(--payday-slate);
-  transform: rotate(45deg);
-  pointer-events: none;
-  content: "";
+.waitlist-options legend {
+  margin-bottom: 5px;
 }
-
-.waitlist-options legend { padding: 0; margin-bottom: 8px; }
 
 .waitlist-options > div {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1.1fr);
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 6px;
 }
 
-.waitlist-options--role > div { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, .8fr); }
-
-.waitlist-options label { position: relative; display: grid; }
+.waitlist-options label {
+  position: relative;
+  display: grid;
+}
 
 .waitlist-options input {
   position: absolute;
+  opacity: 0;
   width: 1px;
   height: 1px;
-  opacity: 0;
 }
 
 .waitlist-options label span {
   display: grid;
   place-items: center;
-  min-height: 44px;
-  padding: 6px;
-  border: 1px solid var(--payday-line);
-  border-radius: 6px;
-  color: var(--payday-slate);
-  text-align: center;
-  font-size: 13px;
-  font-weight: 500;
+  padding: 5px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
   cursor: pointer;
+  text-align: center;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: background .2s,border-color .2s,color .2s;
 }
 
-.waitlist-options input:checked + span {
-  border-color: var(--payday-navy);
-  background: var(--payday-navy);
-  color: white;
+.waitlist-options label span:hover {
+  border-color: #7890ac;
 }
 
-.payday-page :focus-visible,
-.waitlist-options input:focus-visible + span {
-  outline: 2px solid var(--payday-navy);
-  outline-offset: 3px;
+.waitlist-options input:focus-visible+span {
+  outline: 3px solid #417ad0;
+  outline-offset: 2px;
+}
+
+.waitlist-options input:checked+span {
+  background: #e9f1fb;
+  color: #163c69;
+  border-color: #7196bd;
 }
 
 .waitlist-consent {
+  cursor: pointer;
   display: flex;
   align-items: flex-start;
-  gap: 9px;
-  color: var(--payday-slate);
-  font-size: 14px;
-  line-height: 1.45;
-  cursor: pointer;
+  gap: 8px;
+  color: var(--muted);
+  font-size: .85rem;
 }
 
 .waitlist-consent input {
   width: 17px;
   height: 17px;
-  flex: 0 0 17px;
   margin: 2px 0 0;
-  accent-color: var(--payday-navy);
+  flex: none;
+  accent-color: var(--navy);
 }
 
 .payday-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 16px;
-  border: 0;
-  border-radius: 6px;
-  color: white;
-  background: var(--payday-navy);
   text-align: center;
   text-decoration: none;
-  font-weight: 600;
-  cursor: pointer;
+  padding: 8px 12px;
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--navy);
+  color: white;
+  font-weight: 700;
+  transition: background .2s,transform .2s;
 }
 
-.payday-button:hover { background: #29334b; }
-.payday-button:disabled { opacity: .65; cursor: wait; }
+.payday-button:enabled:hover, .waitlist-confirmation .payday-button:hover {
+  background: #254a79;
+  transform: translateY(-2px);
+}
 
-.payday-page .waitlist-actions p {
+.waitlist-actions p {
+  margin-top: 8px;
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.payday-button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.payday-whatsapp {
+  display: inline-block;
   margin-top: 12px;
-  color: var(--payday-muted);
-  font-size: 12px;
-  line-height: 1.5;
+  color: var(--blue);
+  font-weight: 650;
 }
 
 .waitlist-error {
-  padding: 10px 12px;
-  border-radius: 6px;
+  padding: 8px 10px;
+  border-radius: 9px;
   color: #812e24;
   background: #fff1ee;
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: .875rem;
 }
 
 .waitlist-confirmation {
   display: grid;
-  gap: 14px;
+  gap: 10px;
 }
 
-.waitlist-confirmation h2 { font-size: 30px; }
-.waitlist-confirmation > p:not(.payday-label) { color: var(--payday-slate); }
-
-.payday-preview { display: flex; justify-content: center; }
-
-.payday-phone {
-  width: min(292px, 100%);
-  min-height: 560px;
-  padding: 16px 20px 26px;
-  border: 7px solid var(--payday-ink);
-  border-radius: 42px;
-  background: white;
-  box-shadow: 0 24px 48px -36px #33333a38;
+.demo {
+  grid-area: demo;
+  min-width: 0;
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #101e36;
+  color: #fff;
+  padding: clamp(14px,3vw,32px);
+  animation: payday-appear .72s .19s both;
+  scroll-margin-top: 20px;
 }
 
-.payday-phone-bar {
+.demo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 72% 44%,#2d5485 0,transparent 57%),radial-gradient(circle,#a4c3fa30 1px,transparent 1.5px);
+  background-size: auto,19px 19px;
+}
+
+.demo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.demo-header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.demo-label {
+  font-size: .73rem;
+  color: #c3d2e8;
+  border: 1px solid #91add052;
+  padding: 4px 9px;
+  border-radius: 30px;
+  white-space: nowrap;
+}
+
+.route {
   position: relative;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  height: 28px;
-  padding-inline: 4px;
-  margin-bottom: 27px;
-  font: 700 10px/1 var(--payday-mono);
+  gap: 6px;
+  align-items: center;
+  margin: 22px 0 28px;
 }
 
-.payday-phone-bar::after {
-  position: absolute;
-  width: 72px;
-  height: 20px;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: var(--payday-ink);
+.route-city {
+  font-size: .78rem;
+  font-weight: 650;
+  color: #e0ecff;
+  white-space: nowrap;
+}
+
+.route-line {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: #678ab780;
+  border-radius: 3px;
+  margin-inline: 5px;
+}
+
+.route-line::before, .route-line::after, .route-pulse {
   content: "";
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: 7px;
+  height: 7px;
+  left: 0;
+  border-radius: 50%;
+  background: #b5cee9;
 }
 
-.payday-phone .payday-label { margin-top: 34px; }
-
-.payday-phone .payday-phone-receives,
-.payday-phone .payday-phone-sends {
-  margin-top: 17px;
-  color: var(--payday-slate);
-  font-size: 14px;
+.route-line::after {
+  left: 100%;
 }
 
-.payday-phone-amount {
+.route-pulse {
+  width: 10px;
+  height: 10px;
+  background: var(--mint);
+  left: var(--transfer-progress,0%);
+  box-shadow: 0 0 0 5px #c2f3d933,0 0 18px #a9f1cc;
+  transition: left .65s cubic-bezier(.2,.7,.25,1);
+}
+
+.phone-area {
+  position: relative;
+  max-width: 385px;
+  margin-inline: auto;
+  padding: 0 0 25px;
+}
+
+.phone {
+  width: min(100%,290px);
+  margin: auto;
+  position: relative;
+  background: #f2f6fb;
+  border: 6px solid #090f20;
+  border-radius: 33px;
+  color: var(--ink);
+  padding: 12px 16px 18px;
+  box-shadow: 0 25px 35px #02071375,0 0 0 1px #8197b3;
+}
+
+.phone-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  min-height: 21px;
+  margin-bottom: 20px;
+  font-size: .7rem;
+  font-weight: 800;
+}
+
+.phone-top::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 15px;
+  background: #090f20;
+  border-radius: 20px;
+}
+
+.phone .payday-logo {
+  font-size: 19px;
+  margin-bottom: 14px;
+}
+
+.phone .payday-logo svg {
+  width: 16px;
+  height: 16px;
+}
+
+.wallet-card {
+  background: #fff;
+  border: 1px solid #e1e7f0;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.wallet-card p, .recipient span {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.wallet-card strong {
   display: block;
-  margin-top: 5px;
-  font: 800 48px/1.08 var(--payday-display);
+  font-size: clamp(2rem,7vw,2.8rem);
+  line-height: 1.15;
+  letter-spacing: -.07em;
+  font-variant-numeric: tabular-nums;
 }
 
-.payday-phone .payday-phone-sends strong { color: var(--payday-ink); font-weight: 500; }
-
-.payday-phone-recipient {
-  margin-top: 29px;
-  padding-top: 19px;
-  border-top: 1px solid var(--payday-line);
-  color: var(--payday-muted);
-  font-size: 12px;
+.wallet-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 8px;
+  border-top: 1px solid #e2e7ef;
+  padding-top: 8px;
 }
 
-.payday-phone-recipient strong {
-  display: block;
-  margin-top: 10px;
-  color: var(--payday-ink);
-  font: 600 13px/1.3 var(--payday-mono);
-  text-transform: uppercase;
+.wallet-details p {
+  font-size: .75rem;
 }
 
-.payday-phone .payday-phone-status {
+.recipient {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 13px 0;
+}
+
+.recipient-icon {
   display: grid;
   place-items: center;
-  min-height: 44px;
-  margin-top: 24px;
-  border-radius: 6px;
-  background: var(--payday-tint);
-  color: var(--payday-navy);
-  font-size: 14px;
-  font-weight: 500;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  background: #dfe9f6;
+  border-radius: 100%;
+  font-size: .72rem;
+  font-weight: 800;
+  color: #26466a;
 }
 
-.payday-phone .payday-phone-caption { margin-top: 28px; text-align: center; }
-.payday-phone-caption::after {
+.recipient strong {
   display: block;
-  width: 80px;
-  height: 4px;
-  margin: 31px auto 0;
-  border-radius: 999px;
-  background: var(--payday-ink);
-  content: "";
+  font-size: .86rem;
+}
+
+.recipient > div span {
+  display: block;
+  font-size: .74rem;
+}
+
+.phone-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #e3edfa;
+  color: #173657;
+  font-size: .8rem;
+  font-weight: 750;
+}
+
+.phone-status.is-delivered {
+  background: #d8f4e4;
+  color: #175138;
+}
+
+.status-icon {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  flex: none;
+  border-radius: 50%;
+  background: #fff9;
+}
+
+.receipt {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 90%;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  background: var(--mint);
+  color: #14382a;
+  border: 1px solid #d6ffeb;
+  border-radius: 12px;
+  padding: 8px 11px;
+  box-shadow: 0 10px 25px #090e2338;
+  animation: payday-receipt-in .5s cubic-bezier(.2,.8,.25,1.3) both;
+}
+
+.receipt > span {
+  display: grid;
+  place-items: center;
+  background: #216846;
+  color: white;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.receipt strong, .receipt small {
+  display: block;
+}
+
+.receipt strong {
+  font-size: .82rem;
+}
+
+.receipt small {
+  font-size: .73rem;
+}
+
+.demo-controls {
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.demo-steps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 6px;
+}
+
+.demo-steps button, .replay {
+  color: #e0ecff;
+  border: 1px solid #829dc55e;
+  background: #142643;
+  border-radius: 9px;
+  min-height: 44px;
+  font-size: .82rem;
+  font-weight: 700;
+  transition: background .2s,border-color .2s,color .2s;
+}
+
+.demo-steps button:hover, .replay:hover {
+  background: #294b75;
+}
+
+.demo-steps button[aria-pressed=true] {
+  background: #e1eeff;
+  color: #163258;
+  border-color: #e1eeff;
+}
+
+.demo :focus-visible {
+  outline-color: #c5e1ff;
+}
+
+.demo-explainer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.demo-explainer p {
+  font-size: .85rem;
+  color: #d6e4f6;
+  min-height: 2.55em;
+  align-content: center;
+}
+
+.replay {
+  padding: 5px 11px;
+}
+
+.stage-change {
+  animation: payday-appear .34s both;
+}
+
+.pilot-section, .payday-faq {
+  padding-block: 44px;
+  border-top: 1px solid var(--line);
+}
+
+.pilot-section h2, .payday-faq h2, .payday-trust h2 {
+  font-size: clamp(1.65rem,3.1vw,2.55rem);
+  letter-spacing: -.045em;
+  line-height: 1.12;
 }
 
 .payday-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
-  padding-top: 23px;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+  margin-top: 18px;
 }
 
-.pilot-section { border-top: 1px solid var(--payday-line); padding-block: 36px 44px; }
-.pilot-section-title, .payday-faq h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.16; }
-.payday-steps h3 { font-size: 24px; }
-.payday-steps article > p:last-child { margin-top: 10px; color: var(--payday-slate); line-height: 1.6; }
+.payday-steps article {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 19px;
+}
+
+.payday-steps h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.payday-steps p, .payday-faq p {
+  color: var(--muted);
+}
 
 .payday-trust {
-  padding: 36px 40px;
-  background: var(--payday-navy);
-  color: white;
+  border-radius: 18px;
+  background: #e4eef9;
+  padding: clamp(20px,4vw,38px);
+  margin-bottom: 32px;
 }
 
-.payday-trust h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.2; }
-.payday-faq { max-width: 740px; padding-block: 44px; }
-.payday-faq h2 { padding-bottom: 18px; }
-.payday-faq details { border-bottom: 1px solid var(--payday-line); }
-.payday-faq details:first-of-type { border-top: 1px solid var(--payday-line); }
+.payday-faq {
+  max-width: 780px;
+}
+
+.payday-faq h2 {
+  margin-bottom: 14px;
+}
+
+.payday-faq details {
+  border-bottom: 1px solid var(--line);
+}
+
 .payday-faq summary {
-  padding-block: 16px;
-  color: var(--payday-navy);
-  font-weight: 600;
+  font-weight: 680;
   cursor: pointer;
-}
-.payday-faq details p { padding-bottom: 16px; color: var(--payday-slate); line-height: 1.6; }
-
-.payday-footer { display: grid; gap: 8px; padding-block: 30px 38px; color: var(--payday-muted); font-size: 13px; line-height: 1.55; }
-.payday-footer a { color: var(--payday-navy); }
-
-@media (max-width: 950px) {
-  .payday-hero { gap: 32px; }
+  padding: 13px 0;
 }
 
-@media (max-width: 760px) {
-  .payday-page { padding-inline: 20px; }
-  .payday-header { padding-top: 28px; }
-  .payday-hero { grid-template-columns: minmax(0, 1fr); padding-block: 36px 48px; }
-  .payday-copy { max-width: 524px; }
-  .payday-steps { gap: 24px; }
-  .payday-trust { padding-inline: 24px; }
+.payday-faq p {
+  padding-bottom: 15px;
+}
+
+.payday-faq details[open] p {
+  animation: payday-appear .28s both;
+}
+
+.payday-footer {
+  padding: 20px 0 34px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .84rem;
+  display: grid;
+  gap: 5px;
+}
+
+@keyframes payday-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+@keyframes payday-receipt-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+}
+
+@media (max-width: 790px) {
+  .payday-header {
+    min-height: 66px;
+  }
+
+  .payday-hero {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "copy" "demo" "join";
+    gap: 23px;
+    padding-bottom: 38px;
+  }
+
+  .demo {
+    max-width: 560px;
+    width: 100%;
+    justify-self: center;
+  }
+
 }
 
 @media (max-width: 490px) {
-  .pilot-section { padding-block: 28px 36px; }
-  .payday-faq { padding-block: 32px; }
-  .waitlist-contact, .payday-steps { grid-template-columns: 1fr; }
-  .waitlist-card { padding: 16px; }
-  .waitlist-options label span { padding-inline: 3px; overflow-wrap: anywhere; }
+  .header-nav a:first-child {
+    display: none;
+  }
+
+  .phone-area {
+    padding-bottom: 40px;
+  }
+
+  .waitlist-contact, .payday-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-explainer p {
+    min-height: 3.8em;
+  }
+
+  .pilot-section, .payday-faq {
+    padding-block: 32px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .payday-page, .payday-page *, .payday-page *::before, .payday-page *::after {
+    animation: none;
+    transition: none;
+  }
+
 }
