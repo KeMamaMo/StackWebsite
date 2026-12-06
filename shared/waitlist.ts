@@ -10,7 +10,7 @@ export const countryCodes = [
 
 export const destinations = [
   ['Zimbabwe', 'Zimbabwe'],
-  ['Mozambique', 'Mozambique'],
+  ['Malawi', 'Malawi'],
   ['Other', 'Somewhere else'],
 ] as const
 
@@ -28,7 +28,10 @@ export function parseWaitlistSignup(value: unknown) {
   const data = value as Record<string, unknown>
   const firstName = typeof data.firstName === 'string' ? data.firstName.trim() : ''
   const countryCode = countryCodes.find(([code]) => code === data.countryCode)?.[0]
-  const sendTo = destinations.find(([option]) => option === data.sendTo)?.[0]
+  // Older clients offered Mozambique before this pilot.
+  const sendTo = data.sendTo === 'Mozambique'
+    ? data.sendTo
+    : destinations.find(([option]) => option === data.sendTo)?.[0]
   const role = roles.find(([option]) => option === data.role)?.[0]
   if (!firstName || firstName.length > 60 || !countryCode || !sendTo || !role || data.consent !== true) return null
 

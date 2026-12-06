@@ -28,6 +28,8 @@ button, input, select { font: inherit; }
   font: 800 22px/1 var(--payday-display);
 }
 
+.payday-logo svg { flex: 0 0 auto; }
+
 .payday-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -36,7 +38,7 @@ button, input, select { font: inherit; }
   padding-block: 52px 64px;
 }
 
-.payday-page :is(h1, h2, p) { margin: 0; }
+.payday-page :is(h1, h2, h3, p) { margin: 0; }
 
 .payday-label {
   color: var(--payday-muted);
@@ -44,8 +46,7 @@ button, input, select { font: inherit; }
   text-transform: uppercase;
 }
 
-.payday-page h1,
-.payday-page h2 {
+.payday-page :is(h1, h2, h3) {
   font-family: var(--payday-display);
   font-weight: 800;
 }
@@ -364,11 +365,12 @@ button, input, select { font: inherit; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px;
-  padding-block: 48px;
-  border-top: 1px solid var(--payday-line);
+  padding-top: 23px;
 }
 
-.payday-steps h2 { margin-top: 10px; font-size: 24px; }
+.pilot-section { border-top: 1px solid var(--payday-line); padding-block: 36px 44px; }
+.pilot-section-title, .payday-faq h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.16; }
+.payday-steps h3 { font-size: 24px; }
 .payday-steps article > p:last-child { margin-top: 10px; color: var(--payday-slate); line-height: 1.6; }
 
 .payday-trust {
@@ -378,6 +380,18 @@ button, input, select { font: inherit; }
 }
 
 .payday-trust h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.2; }
+.payday-faq { max-width: 740px; padding-block: 44px; }
+.payday-faq h2 { padding-bottom: 18px; }
+.payday-faq details { border-bottom: 1px solid var(--payday-line); }
+.payday-faq details:first-of-type { border-top: 1px solid var(--payday-line); }
+.payday-faq summary {
+  padding-block: 16px;
+  color: var(--payday-navy);
+  font-weight: 600;
+  cursor: pointer;
+}
+.payday-faq details p { padding-bottom: 16px; color: var(--payday-slate); line-height: 1.6; }
+
 .payday-footer { display: grid; gap: 8px; padding-block: 30px 38px; color: var(--payday-muted); font-size: 13px; line-height: 1.55; }
 .payday-footer a { color: var(--payday-navy); }
 
@@ -395,6 +409,8 @@ button, input, select { font: inherit; }
 }
 
 @media (max-width: 490px) {
+  .pilot-section { padding-block: 28px 36px; }
+  .payday-faq { padding-block: 32px; }
   .waitlist-contact, .payday-steps { grid-template-columns: 1fr; }
   .waitlist-card { padding: 16px; }
   .waitlist-options label span { padding-inline: 3px; overflow-wrap: anywhere; }

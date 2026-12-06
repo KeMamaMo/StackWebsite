@@ -36,7 +36,7 @@ function Options({ legend, name, options }: {
 function shareUrl(code: string) {
   const link = new URL('/', window.location.origin)
   link.searchParams.set('ref', code)
-  const text = `I joined the Weft waitlist. Get paid in South Africa and send money home. Join with my link: ${link}`
+  const text = `I joined the Weft waitlist for sending money from South Africa to EcoCash wallets in Zimbabwe. Join with my link: ${link}`
   return `https://wa.me/?text=${encodeURIComponent(text)}`
 }
 
@@ -117,7 +117,7 @@ export default function WaitlistForm() {
       <section className="waitlist-card waitlist-confirmation" aria-labelledby="waitlist-confirmation">
         <p className="payday-label">Early access</p>
         <h2 id="waitlist-confirmation" tabIndex={-1} ref={confirmation}>You’re on the list.</h2>
-        <p>We’ll message you on WhatsApp when Weft opens.</p>
+        <p>We’ll message you on WhatsApp when the pilot opens.</p>
         <a className="payday-button" href={shareUrl(joined)} target="_blank" rel="noreferrer">
           Share on WhatsApp
         </a>
@@ -157,7 +157,7 @@ export default function WaitlistForm() {
         {error && <p className="waitlist-error" role="alert">{error}</p>}
         <div className="waitlist-actions">
           <button className="payday-button" type="submit">{sending ? 'Joining…' : 'Join the waitlist'}</button>
-          <p>We’ll message you on WhatsApp when Weft opens. No documents needed to join.</p>
+          <p>We’ll message you on WhatsApp when the pilot opens. No documents needed to join.</p>
         </div>
       </fieldset>
     </form>

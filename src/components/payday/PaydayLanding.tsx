@@ -2,9 +2,15 @@ import WaitlistForm from './WaitlistForm'
 import './payday.css'
 
 const steps = [
-  ['Get paid', 'Wages straight in, or cash in at a Weft agent.'],
-  ['See what lands', 'The rate and the name are checked before you pay.'],
-  ['Know it landed', 'We confirm it’s arrived, so nobody makes a wasted trip.'],
+  ['Start with what they need', 'Want your family to receive US$20? See the total you’d pay in rand, including the fee, before you send.'],
+  ['Check who gets it', 'Check the name on the EcoCash wallet before you pay, so you can spot a wrong number in time.'],
+  ['Know when it’s in their wallet', 'Get a confirmation when the money reaches their EcoCash wallet. If it’s delayed, you’ll be able to ask a real person to check.'],
+]
+
+const questions = [
+  ['Can I send money today?', 'Weft is preparing its first pilot. Join the waitlist and we’ll message you on WhatsApp when early access opens.'],
+  ['How will my family receive the money?', 'The first pilot is planned for US dollar transfers to EcoCash wallets in Zimbabwe. Your family will need an eligible EcoCash wallet.'],
+  ['Can I join if I send somewhere else?', 'Yes. Choose where you usually send money when you sign up. We’re starting with Zimbabwe and using the waitlist to learn which routes people want next.'],
 ]
 
 function Logo() {
@@ -25,21 +31,21 @@ function PhonePreview() {
     <div
       className="payday-phone"
       role="img"
-      aria-label="Illustrative Weft transfer preview. You send 1,200 rand. Mama gets 65 dollars and 68 cents. Wallet name checked. Landed at 10:24."
+      aria-label="Example transfer. You send 1,200 rand. Mama gets 65 US dollars and 68 cents. Wallet name checked. Landed at 10:24."
     >
       <div aria-hidden="true">
         <div className="payday-phone-bar"><span>9:41</span><span>100%</span></div>
         <Logo />
         <p className="payday-label">Send home</p>
         <p className="payday-phone-receives">Mama gets</p>
-        <strong className="payday-phone-amount">$65.68</strong>
+        <strong className="payday-phone-amount">US$65.68</strong>
         <p className="payday-phone-sends">You send <strong>R1,200</strong></p>
         <div className="payday-phone-recipient">
           <p>Wallet name checked</p>
           <strong>Grace Ncube</strong>
         </div>
         <p className="payday-phone-status">Landed · 10:24</p>
-        <p className="payday-label payday-phone-caption">Preview · illustrative</p>
+        <p className="payday-label payday-phone-caption">Example transfer</p>
       </div>
     </div>
   )
@@ -54,11 +60,12 @@ export default function PaydayLanding() {
       <main>
         <section className="payday-hero" aria-labelledby="payday-title">
           <div className="payday-copy">
-            <p className="payday-label">Early access</p>
+            <p className="payday-label">Early access · South Africa to Zimbabwe</p>
             <h1 id="payday-title">Send home.<br /> Know it landed.</h1>
             <p className="payday-intro">
-              Get paid in South Africa and send to family in Zimbabwe or Mozambique.
-              See exactly what they get before you pay.
+              We’re building a way to send money from South Africa straight to your family’s EcoCash
+              wallet in Zimbabwe. See what you’ll pay in rand, what they’ll get in US dollars, and
+              when it reaches their wallet.
             </p>
             <div className="payday-join">
               <WaitlistForm />
@@ -72,18 +79,30 @@ export default function PaydayLanding() {
           <div className="payday-preview"><PhonePreview /></div>
         </section>
 
-        <section className="payday-steps" aria-label="From payday to home">
-          {steps.map(([title, description], index) => (
-            <article key={title}>
-              <p className="payday-label" aria-hidden="true">0{index + 1}</p>
-              <h2>{title}</h2>
-              <p>{description}</p>
-            </article>
-          ))}
+        <section className="pilot-section" aria-labelledby="pilot-title">
+          <h2 className="pilot-section-title" id="pilot-title">What we’re building for your first send</h2>
+          <div className="payday-steps">
+            {steps.map(([title, description]) => (
+              <article key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="payday-trust" aria-label="How your money is held">
-          <h2>Weft never holds your money.<br /> Licensed partners do.</h2>
+          <h2>Licensed partners handle your money.</h2>
+        </section>
+
+        <section className="payday-faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Questions about early access</h2>
+          {questions.map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
         </section>
       </main>
 
