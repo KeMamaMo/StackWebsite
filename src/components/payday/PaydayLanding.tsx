@@ -9,10 +9,27 @@ const steps = [
 ]
 
 const questions = [
-  ['Can I send money today?', 'Weft is preparing its first pilot. Join the waitlist and we’ll message you on WhatsApp when early access opens.'],
-  ['How will my family receive the money?', 'The first pilot is planned for US dollar transfers to EcoCash wallets in Zimbabwe. Your family will need an eligible EcoCash wallet.'],
-  ['Can I join if I send somewhere else?', 'Yes. Choose where you usually send money when you sign up. We’re starting with Zimbabwe and using the waitlist to learn which routes people want next.'],
+  {
+    question: 'Can I send money today?',
+    answer: 'Weft is preparing its first pilot. Join the waitlist and we’ll message you on WhatsApp when early access opens.',
+  },
+  {
+    question: 'Can I use Weft on WhatsApp?',
+    answer: 'We’re planning for you to start a transfer and check its status on WhatsApp. For now, join the waitlist and we’ll message you when the pilot opens.',
+    share: true,
+  },
+  {
+    question: 'How will my family receive the money?',
+    answer: 'The first pilot is planned for US dollar transfers to EcoCash wallets in Zimbabwe. Your family will need an eligible EcoCash wallet.',
+  },
+  {
+    question: 'Can I join if I send somewhere else?',
+    answer: 'Yes. Choose where you usually send money when you sign up. We’re starting with Zimbabwe and using the waitlist to learn which routes people want next.',
+  },
 ]
+
+const shareMessage = 'Weft is building a way to send money from South Africa to EcoCash wallets in Zimbabwe. Join the waitlist at https://weft.cash/'
+const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`
 
 function Logo() {
   return (
@@ -79,10 +96,15 @@ export default function PaydayLanding() {
 
         <section className="payday-faq" aria-labelledby="faq-title">
           <h2 id="faq-title">Questions about early access</h2>
-          {questions.map(([question, answer]) => (
+          {questions.map(({ question, answer, share }) => (
             <details key={question}>
               <summary>{question}</summary>
               <p>{answer}</p>
+              {share && (
+                <p>
+                  <a href={shareUrl} target="_blank" rel="noopener noreferrer">Share the waitlist on WhatsApp</a>
+                </p>
+              )}
             </details>
           ))}
         </section>
