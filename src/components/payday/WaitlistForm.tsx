@@ -87,16 +87,17 @@ export default function WaitlistForm() {
         body: JSON.stringify(data),
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]),
       })
-      const result = await response.json() as { error?: string; referralCode?: string }
-      if (!response.ok || !result.referralCode || !referralPattern.test(result.referralCode)) {
-        setError(result.error || 'We couldn’t save your signup. Please try again shortly.')
+      const result = await response.json().catch(() => null) as { error?: string; referralCode?: string } | null
+      const code = result?.referralCode
+      if (!response.ok || !code || !referralPattern.test(code)) {
+        setError(result?.error || 'The waitlist is unavailable right now. Please try again later.')
         return
       }
 
       focusConfirmation.current = true
-      setJoined(result.referralCode)
+      setJoined(code)
       try {
-        localStorage.setItem(storageKey, result.referralCode)
+        localStorage.setItem(storageKey, code)
       } catch {
         // The signup has already been saved by the server.
       }

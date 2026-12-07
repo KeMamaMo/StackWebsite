@@ -16,6 +16,8 @@ Use the existing project's API URL and a server secret key. A legacy `SUPABASE_S
 
 ## Production
 
-Run `npm run build` and serve it with `npm start` on a Node host. Configure the Supabase variables in the host's server environment. The server uses port 4173 by default or the host's `PORT`. Serving only the `dist` directory will render the page but cannot accept signups because `POST /api/waitlist` needs the server.
+On Vercel, deploy the repository root with the Vite framework preset, build command `npm run build`, and output directory `dist`. Vercel serves `api/waitlist.ts` as a Node function alongside the site. Set the Supabase variables in the project's server environment for any deployment that should accept signups.
+
+On a standalone Node host, run `npm run build` and serve it with `npm start`. The server uses port 4173 by default or the host's `PORT`. Uploading only `dist` to a static host leaves the signup endpoint unavailable.
 
 The API validates signups, requests only the prior referral code on duplicates, and stores consent with each new signup. It has an in-process request limit per socket address. If running behind a shared ingress or across multiple instances, enforce per-client rate limiting at the ingress. Test a signup on the target host before launching the waitlist.

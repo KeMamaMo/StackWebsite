@@ -91,7 +91,10 @@ async function saveSignup(signup: NonNullable<ReturnType<typeof parseWaitlistSig
   throw new Error('Could not allocate a referral code')
 }
 
-export function createWaitlistHandler(env: ServerEnv) {
+export function createWaitlistHandler(
+  env: ServerEnv,
+  getClientAddress = (request: IncomingMessage) => request.socket.remoteAddress,
+) {
   const limits = new Map<string, { attempts: number; resetAt: number }>()
   let sweepAt = 0
 
@@ -114,7 +117,7 @@ export function createWaitlistHandler(env: ServerEnv) {
       }
       sweepAt = now + requestWindow
     }
-    const address = request.socket.remoteAddress ?? 'unknown'
+    const address = getClientAddress(request) ?? 'unknown'
     const bucket = limits.get(address)
     if (!bucket || bucket.resetAt <= now) {
       if (limits.size >= 10000) return sendJson(response, 429, { error: 'The waitlist is busy. Please try again later.' })
